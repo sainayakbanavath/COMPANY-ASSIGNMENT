@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meeting Cost Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Meeting Cost Calculator</p>
+        <h1>Will this meeting be worth it?</h1>
+        <p class="lead">Add attendees, set the duration, type an agenda, and get a live cost estimate plus a quick recommendation.</p>
+      </div>
+      <div class="summary-card" aria-live="polite">
+        <p class="summary-label">Estimated meeting cost</p>
+        <p class="summary-value" id="totalCost">$0.00</p>
+        <p class="summary-note" id="meetingHeadcount">0 people · 0 min</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="panel-inner">
+          <div class="panel-column">
+            <h2>Meeting details</h2>
+            <label>
+              Duration (minutes)
+              <input type="number" id="meetingMinutes" min="1" value="30" />
+            </label>
+            <label>
+              Agenda (one line)
+              <input type="text" id="agendaInput" placeholder="Example: Review release risks and agree next steps" />
+            </label>
+            <div class="recommendation-card" id="recommendationCard">
+              <h3>Recommendation</h3>
+              <p id="recommendationText">Add attendees and an agenda to get a recommendation.</p>
+            </div>
+          </div>
+
+          <div class="panel-column">
+            <h2>Attendees</h2>
+            <div class="attendee-controls">
+              <label>
+                Name
+                <input type="text" id="personName" placeholder="E.g. Priya" />
+              </label>
+              <label>
+                Cost per hour
+                <input type="number" id="personRate" min="0" step="1" placeholder="150" />
+              </label>
+              <button id="addPersonButton" class="secondary">Add attendee</button>
+            </div>
+            <div class="people-table-wrapper">
+              <table class="people-table" aria-label="Attendee list">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Hourly rate</th>
+                    <th>Cost for meeting</th>
+                    <th>Remove</th>
+                  </tr>
+                </thead>
+                <tbody id="peopleBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel-light">
+        <div class="panel-inner save-panel">
+          <div>
+            <h2>Save this meeting</h2>
+            <p>Store your current meeting so you can compare past sessions and keep a record of cost and agenda.</p>
+          </div>
+          <button id="saveMeetingButton">Save meeting</button>
+        </div>
+        <div class="history-panel">
+          <h3 id="past">Past meetings</h3>
+          <div id="savedMeetings" class="history-list">No saved meetings yet.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
